@@ -1,0 +1,9 @@
+{
+  "name": "Golf Shot AI",
+  "short_name": "Golf Shot AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1712",
+  "theme_color": "#10251d",
+  "description": "自分専用のゴルフ練習ショット記録アプリ"
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10251d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>Golf Shot AI</title>
+</head>
+<body>
+  <header>
+    <div class="brand">⛳ GOLF SHOT AI</div>
+    <div class="sub">MY PRACTICE TRACKER</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PRACTICE SESSION</p>
+        <h1>今日の練習</h1>
+        <p id="sessionStatus" class="muted">セッションは開始していません</p>
+      </div>
+      <button id="sessionButton" class="primary">練習を開始</button>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>カメラ</h2><span id="cameraStatus" class="pill">未接続</span>
+      </div>
+      <div class="camera-wrap">
+        <video id="camera" autoplay playsinline muted></video>
+        <div id="cameraPlaceholder" class="camera-placeholder">
+          <div class="camera-icon">▣</div>
+          <strong>カメラ映像</strong>
+          <span>「カメラを起動」を押してください</span>
+        </div>
+      </div>
+      <div class="button-row">
+        <button id="cameraButton" class="secondary">カメラを起動</button>
+        <button id="recordButton" class="secondary" disabled>動画を録画</button>
+      </div>
+      <p class="hint">※この試作版は手動録画です。AIによる自動スイング検知は次の開発段階で追加します。</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><h2>ショットを記録</h2><span class="pill">1球ごと</span></div>
+      <form id="shotForm">
+        <label>使用クラブ
+          <select id="club">
+            <option>1W</option><option>3W</option><option>5W</option>
+            <option>4U</option><option>5U</option><option>6I</option>
+            <option>7I</option><option>8I</option><option>9I</option>
+            <option>PW</option><option>AW</option><option>SW</option><option>その他</option>
+          </select>
+        </label>
+        <div class="fields">
+          <label>キャリー（yd）<input id="carry" type="number" min="0" step="0.1" placeholder="例：180"></label>
+          <label>ボール初速（m/s）<input id="speed" type="number" min="0" step="0.1" placeholder="例：60"></label>
+          <label>打ち出し角（°）<input id="angle" type="number" min="0" max="90" step="0.1" placeholder="例：14"></label>
+        </div>
+        <label>メモ（任意）<input id="note" type="text" maxlength="100" placeholder="今日の気づきなど"></label>
+        <button class="primary full" type="submit">このショットを保存</button>
+      </form>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span>記録球数</span><strong id="shotCount">0</strong></div>
+      <div class="stat"><span>平均キャリー</span><strong id="avgCarry">—</strong></div>
+      <div class="stat"><span>最大キャリー</span><strong id="maxCarry">—</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><h2>今回のショット</h2><button id="exportButton" class="text-button">CSV出力</button></div>
+      <div id="shotList" class="shot-list"><p class="empty">まだショットがありません</p></div>
+    </section>
+  </main>
+
+  <footer>Golf Shot AI · Personal Practice</footer>
+  <script src="app.js"></script>
+</body>
+</html>
