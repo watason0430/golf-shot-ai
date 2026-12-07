@@ -54,7 +54,7 @@
       <p class="hint">撮影は手動で開始・停止します。iPhoneではカメラの許可が必要です。録画中に画面を閉じないでください。</p>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="shotEntryPanel">
       <div class="section-title"><h2>ショットを記録</h2><span class="pill">1球ごと</span></div>
       <form id="shotForm">
         <label>使用クラブ
@@ -75,19 +75,19 @@
       </form>
     </section>
 
-    <section class="stats">
+    <section class="stats" id="statsPanel">
       <div class="stat"><span>記録球数</span><strong id="shotCount">0</strong></div>
       <div class="stat"><span>平均キャリー</span><strong id="avgCarry">—</strong></div>
       <div class="stat"><span>最大キャリー</span><strong id="maxCarry">—</strong></div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="historyPanel">
       <div class="section-title"><h2>今回のショット</h2><button id="exportButton" class="text-button">CSV出力</button></div>
       <div id="shotList" class="shot-list"><p class="empty">まだショットがありません</p></div>
     </section>
   </main>
 
-  <footer>Golf Shot AI · Personal Practice</footer>
+  <footer id="appFooter">Golf Shot AI · Personal Practice</footer>
   <script src="app.js"></script>
 </body>
 </html>

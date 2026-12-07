@@ -90,6 +90,14 @@ function formatDuration(ms) {
   const seconds = Math.floor(ms / 1000);
   return `${String(Math.floor(seconds / 60)).padStart(2,"0")}:${String(seconds % 60).padStart(2,"0")}`;
 }
+function setPracticeScreen(active) {
+  // CSSの読み込み状態に左右されず、練習中はカメラ専用表示にする
+  ["shotEntryPanel", "statsPanel", "historyPanel", "appFooter"].forEach(id => {
+    const el = $(id);
+    if (el) el.hidden = active;
+  });
+  document.body.classList.toggle("camera-mode", active);
+}
 function finishRecording() {
   clearInterval(recordingTimer);
   recordingTimer = null;
@@ -102,7 +110,7 @@ function finishRecording() {
 $("sessionButton").addEventListener("click", async () => {
   if (!sessionStarted) {
     sessionStarted = true;
-    document.body.classList.add("camera-mode");
+    setPracticeScreen(true);
     sessionDate = new Date().toISOString().slice(0,10) + "-" + Date.now();
     $("sessionStatus").textContent = "練習中 · " + new Date().toLocaleString("ja-JP");
     $("sessionButton").textContent = "練習を終了";
@@ -114,7 +122,7 @@ $("sessionButton").addEventListener("click", async () => {
   } else {
     if (recorder?.state === "recording") recorder.stop();
     sessionStarted = false;
-    document.body.classList.remove("camera-mode");
+    setPracticeScreen(false);
     $("sessionStatus").textContent = "セッション終了 · 記録は端末に保存されています";
     $("sessionButton").textContent = "新しい練習を開始";
     $("recordButton").disabled = true;
