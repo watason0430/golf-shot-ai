@@ -21,28 +21,37 @@
       <div>
         <p class="eyebrow">PRACTICE SESSION</p>
         <h1>今日の練習</h1>
-        <p id="sessionStatus" class="muted">セッションは開始していません</p>
+        <p id="sessionStatus" class="muted" aria-live="polite">セッションは開始していません</p>
       </div>
       <button id="sessionButton" class="primary">練習を開始</button>
     </section>
 
-    <section class="panel">
+    <section class="panel camera-panel" id="cameraPanel">
       <div class="section-title">
-        <h2>カメラ</h2><span id="cameraStatus" class="pill">未接続</span>
+        <h2>カメラ撮影</h2><span id="cameraStatus" class="pill">未接続</span>
       </div>
-      <div class="camera-wrap">
+      <div class="camera-wrap" id="cameraWrap">
         <video id="camera" autoplay playsinline muted></video>
         <div id="cameraPlaceholder" class="camera-placeholder">
           <div class="camera-icon">▣</div>
           <strong>カメラ映像</strong>
-          <span>「カメラを起動」を押してください</span>
+          <span>練習を開始するとカメラを起動します</span>
         </div>
+        <div id="recordingBadge" class="recording-badge" hidden><span></span> 録画中</div>
+      </div>
+      <div class="camera-info">
+        <span id="cameraDetail">背面カメラ・横向き設置がおすすめ</span>
+        <span id="recordingTime">00:00</span>
       </div>
       <div class="button-row">
         <button id="cameraButton" class="secondary">カメラを起動</button>
-        <button id="recordButton" class="secondary" disabled>動画を録画</button>
+        <button id="recordButton" class="record-button" disabled>● 録画開始</button>
       </div>
-      <p class="hint">※この試作版は手動録画です。AIによる自動スイング検知は次の開発段階で追加します。</p>
+      <div id="clipResult" class="clip-result" hidden>
+        <div><strong>撮影した動画</strong><p id="clipMessage">動画の準備ができました</p></div>
+        <a id="downloadClip" class="download-button" href="#" download>動画を保存</a>
+      </div>
+      <p class="hint">撮影は手動で開始・停止します。iPhoneではカメラの許可が必要です。録画中に画面を閉じないでください。</p>
     </section>
 
     <section class="panel">
@@ -57,9 +66,9 @@
           </select>
         </label>
         <div class="fields">
-          <label>キャリー（yd）<input id="carry" type="number" min="0" step="0.1" placeholder="例：180"></label>
-          <label>ボール初速（m/s）<input id="speed" type="number" min="0" step="0.1" placeholder="例：60"></label>
-          <label>打ち出し角（°）<input id="angle" type="number" min="0" max="90" step="0.1" placeholder="例：14"></label>
+          <label>キャリー（yd）<input id="carry" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例：180"></label>
+          <label>ボール初速（m/s）<input id="speed" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例：60"></label>
+          <label>打ち出し角（°）<input id="angle" type="number" min="0" max="90" step="0.1" inputmode="decimal" placeholder="例：14"></label>
         </div>
         <label>メモ（任意）<input id="note" type="text" maxlength="100" placeholder="今日の気づきなど"></label>
         <button class="primary full" type="submit">このショットを保存</button>
