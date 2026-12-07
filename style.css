@@ -49,3 +49,14 @@ input,select { width:100%; border:1px solid #385444; background:#0e1c15; color:#
 footer { text-align:center; color:#71877a; font-size:11px; padding:20px; }
 [hidden] { display:none !important; }
 @media(max-width:520px) { .fields { grid-template-columns:1fr; } .hero { align-items:flex-start; flex-direction:column; } .hero button { width:100%; } .clip-result { align-items:flex-start; flex-direction:column; } .download-button { width:100%; text-align:center; } }
+
+/* 練習中はカメラ撮影に集中できる専用表示 */
+body.camera-mode main > section:not(.hero):not(.camera-panel) { display:none !important; }
+body.camera-mode header { padding-bottom:12px; }
+body.camera-mode main { gap:8px; }
+body.camera-mode .hero { padding:8px 4px 12px; align-items:center; }
+body.camera-mode .hero h1 { font-size:21px; }
+body.camera-mode .hero .eyebrow { display:none; }
+body.camera-mode .hero button { min-width:132px; }
+body.camera-mode .camera-panel { padding:14px; }
+body.camera-mode .camera-wrap { aspect-ratio:16/9; }

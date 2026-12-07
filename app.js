@@ -102,16 +102,19 @@ function finishRecording() {
 $("sessionButton").addEventListener("click", async () => {
   if (!sessionStarted) {
     sessionStarted = true;
+    document.body.classList.add("camera-mode");
     sessionDate = new Date().toISOString().slice(0,10) + "-" + Date.now();
     $("sessionStatus").textContent = "練習中 · " + new Date().toLocaleString("ja-JP");
     $("sessionButton").textContent = "練習を終了";
-    $("cameraPanel").scrollIntoView({behavior:"smooth", block:"start"});
     setCameraState(!!stream);
+    // カメラ専用画面に切り替えてから撮影エリアを画面上部へ表示
+    requestAnimationFrame(() => $("cameraPanel").scrollIntoView({behavior:"smooth", block:"start"}));
     await startCamera();
     $("recordButton").disabled = !stream || !window.MediaRecorder;
   } else {
     if (recorder?.state === "recording") recorder.stop();
     sessionStarted = false;
+    document.body.classList.remove("camera-mode");
     $("sessionStatus").textContent = "セッション終了 · 記録は端末に保存されています";
     $("sessionButton").textContent = "新しい練習を開始";
     $("recordButton").disabled = true;
